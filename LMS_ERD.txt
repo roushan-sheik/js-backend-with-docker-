@@ -1,0 +1,545 @@
+erDiagram
+    USERS ||--o{ USER_ROLES : has
+    USERS ||--o{ USER_PROFILES : has
+    USERS ||--o{ COURSE_ENROLLMENTS : enrolls
+    USERS ||--o{ EXAM_SUBMISSIONS : submits
+    USERS ||--o{ SURVEY_RESPONSES : completes
+    USERS ||--o{ CERTIFICATES : receives
+    USERS ||--o{ SUBSCRIPTIONS : subscribes
+    USERS ||--o{ PAYMENT_HISTORY : makes
+    USERS ||--o{ REFERRALS : refers
+    USERS ||--o{ REFERRALS : "referred_by"
+    USERS ||--o{ BADGE_AWARDS : earns
+    USERS ||--o{ GROUP_MEMBERS : "belongs_to"
+    USERS ||--o{ GROUPS : manages
+    USERS ||--o{ JOB_POSTINGS : posts
+    USERS ||--o{ JOB_APPLICATIONS : applies
+    USERS ||--o{ RESUME_UPLOADS : uploads
+    USERS ||--o{ COURSE_ASSIGNMENTS : "assigned_by"
+    USERS ||--o{ NOTIFICATIONS : receives
+    USERS ||--o{ STUDENT_RATINGS : "rates"
+    USERS ||--o{ STUDENT_RATINGS : "rated_by"
+
+    ROLES ||--o{ USER_ROLES : "assigned_to"
+    
+    COURSES ||--o{ COURSE_ENROLLMENTS : "enrolled_in"
+    COURSES ||--o{ COURSE_CONTENT : contains
+    COURSES ||--o{ COURSE_CATEGORIES : "tagged_with"
+    COURSES ||--o{ EXAMS : has
+    COURSES ||--o{ SURVEYS : has
+    COURSES ||--o{ CERTIFICATES : generates
+    COURSES ||--o{ COURSE_REVIEWS : receives
+    COURSES ||--o{ COURSE_ASSIGNMENTS : assigned
+    COURSES ||--o{ LIVE_SESSIONS : schedules
+    COURSES ||--o{ COURSE_RESOURCES : includes
+
+    MEMBERSHIP_TIERS ||--o{ SUBSCRIPTIONS : defines
+    MEMBERSHIP_TIERS ||--o{ TIER_COURSE_ACCESS : controls
+    
+    CATEGORIES ||--o{ COURSE_CATEGORIES : categorizes
+    
+    EXAMS ||--o{ EXAM_QUESTIONS : contains
+    EXAMS ||--o{ EXAM_SUBMISSIONS : "submitted_for"
+    
+    EXAM_QUESTIONS ||--o{ EXAM_ANSWERS : has
+    EXAM_QUESTIONS ||--o{ USER_EXAM_ANSWERS : "answered_in"
+    
+    EXAM_SUBMISSIONS ||--o{ USER_EXAM_ANSWERS : includes
+    
+    SURVEYS ||--o{ SURVEY_QUESTIONS : contains
+    SURVEYS ||--o{ SURVEY_RESPONSES : "responded_to"
+    
+    SURVEY_QUESTIONS ||--o{ USER_SURVEY_ANSWERS : "answered_in"
+    
+    SURVEY_RESPONSES ||--o{ USER_SURVEY_ANSWERS : includes
+    
+    BADGES ||--o{ BADGE_AWARDS : awarded
+    
+    GROUPS ||--o{ GROUP_MEMBERS : contains
+    GROUPS ||--o{ GROUP_COURSES : "has_access_to"
+    GROUPS ||--o{ COURSE_ASSIGNMENTS : "assigns_to"
+    
+    JOB_POSTINGS ||--o{ JOB_APPLICATIONS : receives
+    JOB_POSTINGS ||--o{ JOB_MEDIA : displays
+    
+    STATES ||--o{ STATE_LICENSES : "has_requirements"
+
+    USERS {
+        uuid id PK
+        string email UK
+        string password_hash
+        string first_name
+        string last_name
+        string phone
+        string mailing_address
+        string asha_id
+        timestamp created_at
+        timestamp updated_at
+        timestamp last_login
+        boolean is_active
+        boolean email_verified
+    }
+
+    ROLES {
+        int id PK
+        string role_name UK "course_user, recruiter, internal_group_admin, internal_course_taker, admin, super_admin"
+        string description
+        jsonb permissions
+    }
+
+    USER_ROLES {
+        uuid id PK
+        uuid user_id FK
+        int role_id FK
+        timestamp assigned_at
+        uuid assigned_by FK
+    }
+
+    USER_PROFILES {
+        uuid id PK
+        uuid user_id FK
+        string job_title
+        string work_setting
+        string certification
+        string area_of_interest
+        int profile_completion_percentage
+        string avatar_url
+        jsonb preferences
+        timestamp updated_at
+    }
+
+    MEMBERSHIP_TIERS {
+        int id PK
+        string tier_name UK "start, skill, summit, group_trek, map"
+        decimal price
+        string billing_cycle "monthly, annually"
+        int course_limit
+        boolean unlimited_courses
+        jsonb features
+        boolean is_active
+    }
+
+    SUBSCRIPTIONS {
+        uuid id PK
+        uuid user_id FK
+        int tier_id FK
+        string stripe_subscription_id UK
+        string status "active, cancelled, expired, past_due"
+        timestamp start_date
+        timestamp end_date
+        timestamp next_billing_date
+        int courses_used
+        int referral_bonus_courses
+        boolean auto_renew
+    }
+
+    PAYMENT_HISTORY {
+        uuid id PK
+        uuid user_id FK
+        uuid subscription_id FK
+        decimal amount
+        string currency
+        string payment_method "card, apple_pay"
+        string stripe_payment_id UK
+        string status "success, failed, refunded"
+        string invoice_url
+        timestamp payment_date
+    }
+
+    COURSES {
+        uuid id PK
+        string title
+        text description
+        decimal asha_ceu_credits
+        string course_type "on_demand, live"
+        string status "draft, active, inactive, archived"
+        string instructor_name
+        text instructor_bio
+        text who_should_attend
+        text learning_outcomes
+        text agenda
+        text accommodations
+        text professional_conduct
+        int duration_minutes
+        int view_count
+        int enrollment_count
+        decimal average_rating
+        boolean reviews_enabled
+        uuid created_by FK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    COURSE_CONTENT {
+        uuid id PK
+        uuid course_id FK
+        string content_type "video, pdf, audio, text"
+        string file_url
+        string file_name
+        int file_size_bytes
+        int sort_order
+        boolean is_gated
+        timestamp uploaded_at
+    }
+
+    COURSE_RESOURCES {
+        uuid id PK
+        uuid course_id FK
+        string resource_name
+        string resource_type "pdf, audio, link"
+        string resource_url
+        text description
+        int sort_order
+    }
+
+    CATEGORIES {
+        int id PK
+        string category_name UK "supervision, ai, burnout, students, licensure_requirements"
+        string description
+        string slug UK
+    }
+
+    COURSE_CATEGORIES {
+        uuid id PK
+        uuid course_id FK
+        int category_id FK
+    }
+
+    COURSE_ENROLLMENTS {
+        uuid id PK
+        uuid user_id FK
+        uuid course_id FK
+        string enrollment_type "paid, referral_bonus, group_assigned"
+        int progress_percentage
+        string status "enrolled, in_progress, completed, dropped"
+        boolean exam_completed
+        boolean survey_completed
+        boolean certificate_issued
+        timestamp enrolled_at
+        timestamp completed_at
+        timestamp last_accessed
+    }
+
+    LIVE_SESSIONS {
+        uuid id PK
+        uuid course_id FK
+        timestamp session_date
+        string meeting_link "zoom or gotowebinar"
+        int duration_minutes
+        int max_participants
+        int registered_count
+        string status "scheduled, live, completed, cancelled"
+    }
+
+    EXAMS {
+        uuid id PK
+        uuid course_id FK
+        string title
+        text instructions
+        int passing_score_percentage
+        int time_limit_minutes
+        boolean allow_retake
+        int max_attempts
+        boolean is_active
+    }
+
+    EXAM_QUESTIONS {
+        uuid id PK
+        uuid exam_id FK
+        string question_type "multiple_choice, short_answer"
+        text question_text
+        jsonb options "for multiple choice"
+        text correct_answer
+        int points
+        int sort_order
+    }
+
+    EXAM_ANSWERS {
+        uuid id PK
+        uuid question_id FK
+        text answer_text
+        boolean is_correct
+        int sort_order
+    }
+
+    EXAM_SUBMISSIONS {
+        uuid id PK
+        uuid user_id FK
+        uuid exam_id FK
+        uuid enrollment_id FK
+        int score_percentage
+        string status "passed, failed"
+        int attempt_number
+        timestamp started_at
+        timestamp submitted_at
+    }
+
+    USER_EXAM_ANSWERS {
+        uuid id PK
+        uuid submission_id FK
+        uuid question_id FK
+        text user_answer
+        boolean is_correct
+        int points_earned
+    }
+
+    SURVEYS {
+        uuid id PK
+        uuid course_id FK
+        string title
+        text instructions
+        boolean is_required
+        boolean is_active
+    }
+
+    SURVEY_QUESTIONS {
+        uuid id PK
+        uuid survey_id FK
+        string question_type "rating, text, multiple_choice"
+        text question_text
+        jsonb options
+        boolean is_required
+        int sort_order
+    }
+
+    SURVEY_RESPONSES {
+        uuid id PK
+        uuid user_id FK
+        uuid survey_id FK
+        uuid enrollment_id FK
+        int overall_rating "1-5 stars"
+        text feedback_text
+        boolean show_in_reviews
+        timestamp submitted_at
+    }
+
+    USER_SURVEY_ANSWERS {
+        uuid id PK
+        uuid response_id FK
+        uuid question_id FK
+        text answer_text
+        int rating_value
+    }
+
+    COURSE_REVIEWS {
+        uuid id PK
+        uuid course_id FK
+        uuid survey_response_id FK
+        int rating
+        text review_text
+        boolean is_visible
+        boolean is_featured
+        timestamp created_at
+    }
+
+    CERTIFICATES {
+        uuid id PK
+        uuid user_id FK
+        uuid course_id FK
+        uuid enrollment_id FK
+        string certificate_number UK
+        string pdf_url
+        decimal ceu_credits
+        timestamp issue_date
+        timestamp expiry_date "7 years from issue"
+        string status "valid, expired"
+    }
+
+    REFERRALS {
+        uuid id PK
+        uuid referrer_id FK "user who refers"
+        uuid referred_id FK "user who was referred"
+        string referral_code UK
+        string referral_link
+        string status "pending, converted, rewarded"
+        int bonus_courses_awarded
+        timestamp referred_at
+        timestamp converted_at
+    }
+
+    BADGES {
+        int id PK
+        string badge_name UK
+        string description
+        string badge_type "course_completion, category_completion, referral, resume_upload, job_application"
+        jsonb criteria
+        string icon_url
+    }
+
+    BADGE_AWARDS {
+        uuid id PK
+        uuid user_id FK
+        int badge_id FK
+        timestamp earned_at
+        jsonb metadata
+    }
+
+    GROUPS {
+        uuid id PK
+        string group_name
+        uuid admin_user_id FK
+        int max_members
+        int current_member_count
+        string group_type "group_trek, map"
+        jsonb tier_access "array of accessible tiers"
+        string status "active, inactive"
+        timestamp created_at
+    }
+
+    GROUP_MEMBERS {
+        uuid id PK
+        uuid group_id FK
+        uuid user_id FK
+        string member_status "invited, active, removed"
+        timestamp invited_at
+        timestamp joined_at
+    }
+
+    GROUP_COURSES {
+        uuid id PK
+        uuid group_id FK
+        uuid course_id FK
+        timestamp assigned_at
+    }
+
+    COURSE_ASSIGNMENTS {
+        uuid id PK
+        uuid group_id FK
+        uuid course_id FK
+        uuid assigned_by_user_id FK
+        uuid assigned_to_user_id FK
+        string status "assigned, in_progress, completed"
+        timestamp assigned_at
+        timestamp due_date
+        timestamp completed_at
+    }
+
+    STUDENT_RATINGS {
+        uuid id PK
+        uuid student_id FK
+        uuid rated_by_id FK "supervisor/admin"
+        uuid group_id FK
+        string skill_name
+        int rating_value "1-5 or custom scale"
+        string letter_grade "A+, A, A-, B+, etc"
+        text notes
+        timestamp rated_at
+    }
+
+    JOB_POSTINGS {
+        uuid id PK
+        uuid posted_by_user_id FK
+        string job_title
+        string company_name
+        text job_description
+        string location
+        string job_type "full_time, part_time, contract"
+        string experience_level
+        decimal salary_min
+        decimal salary_max
+        string application_url
+        string status "active, filled, closed, expired"
+        int view_count
+        int application_count
+        boolean is_sponsored
+        boolean is_featured
+        timestamp posted_at
+        timestamp last_reposted_at
+        timestamp expires_at
+    }
+
+    JOB_MEDIA {
+        uuid id PK
+        uuid job_posting_id FK
+        string media_type "image, video"
+        string media_url
+        int sort_order
+    }
+
+    JOB_APPLICATIONS {
+        uuid id PK
+        uuid job_posting_id FK
+        uuid user_id FK
+        uuid resume_id FK
+        text cover_letter
+        string status "applied, reviewed, rejected, accepted"
+        timestamp applied_at
+    }
+
+    RESUME_UPLOADS {
+        uuid id PK
+        uuid user_id FK
+        string file_name
+        string file_url
+        int file_size_bytes
+        boolean is_current
+        timestamp uploaded_at
+    }
+
+    TIER_COURSE_ACCESS {
+        uuid id PK
+        int tier_id FK
+        uuid course_id FK
+        boolean is_accessible
+    }
+
+    NOTIFICATIONS {
+        uuid id PK
+        uuid user_id FK
+        string notification_type "email, in_app"
+        string subject
+        text message
+        string status "pending, sent, failed"
+        boolean is_read
+        jsonb metadata
+        timestamp created_at
+        timestamp sent_at
+    }
+
+    STATES {
+        int id PK
+        string state_code UK "CA, NY, etc"
+        string state_name
+        string slug UK
+    }
+
+    STATE_LICENSES {
+        uuid id PK
+        int state_id FK
+        text requirements_html
+        text renewal_info
+        string license_board_url
+        timestamp updated_at
+    }
+
+    AB_TESTS {
+        uuid id PK
+        string test_name
+        string page_type "checkout, course_registration"
+        jsonb variants
+        timestamp start_date
+        timestamp end_date
+        boolean is_active
+    }
+
+    AB_TEST_RESULTS {
+        uuid id PK
+        uuid test_id FK
+        string variant_name
+        int impression_count
+        int conversion_count
+        decimal conversion_rate
+        timestamp recorded_at
+    }
+
+    AUDIT_LOGS {
+        uuid id PK
+        uuid user_id FK
+        string action_type
+        string entity_type
+        uuid entity_id
+        jsonb old_values
+        jsonb new_values
+        string ip_address
+        timestamp created_at
+    }

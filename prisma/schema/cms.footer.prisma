@@ -1,0 +1,72 @@
+// ==== Footer Section Start ====
+
+model Speechceu {
+  id          String   @id @default(ulid())
+  title       String   @db.VarChar(300)
+  description String?  @db.VarChar(1500)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model QuickLink {
+  id        String   @id @default(ulid())
+  title     String   @db.VarChar(300)
+  links     Link[] // one-to-many relation
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ForEmploye {
+  id        String   @id @default(ulid())
+  title     String   @db.VarChar(300)
+  links     Link[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Legal {
+  id        String   @id @default(ulid())
+  title     String   @db.VarChar(300)
+  links     Link[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Link {
+  id    String @id @default(ulid())
+  title String @db.VarChar(300)
+  url   String @db.VarChar(1000)
+
+  // Optional foreign keys (only one will be used per link)
+  quickLinkId  String?
+  forEmployeId String?
+  legalId      String?
+
+  // Relations
+  quickLink  QuickLink?  @relation(fields: [quickLinkId], references: [id])
+  forEmploye ForEmploye? @relation(fields: [forEmployeId], references: [id])
+  legal      Legal?      @relation(fields: [legalId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Social {
+  id         String   @id @default(ulid())
+  title      String   @db.VarChar(300)
+  url        String   @db.VarChar(600)
+  socialIcon String   @db.VarChar(1000)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model CopyRights {
+  id          String   @id @default(ulid())
+  companyName String
+  yearStart   Int      @default(2025)
+  yearEnd     Int?
+  text        String   @default("All rights reserved")
+  link        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

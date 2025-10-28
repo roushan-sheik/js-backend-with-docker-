@@ -1,0 +1,59 @@
+model EducationHero {
+  id                       String   @id @default(ulid())
+  title                    String   @db.VarChar(300)
+  features                 Json?
+  buttonText               String?  @db.VarChar(100)
+  rating                   Decimal  @db.Decimal(3, 1)
+  educationBackgroundImage String?  @db.VarChar(1000)
+  educationSocialLogo      String?  @db.VarChar(1000)
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+}
+
+model LearningFocusSection {
+  id                 String   @id @default(ulid())
+  title              String   @db.VarChar(300)
+  learningFocusImage String?  @db.VarChar(1000)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model LearningFocus {
+  id                String   @id @default(ulid())
+  title             String   @db.VarChar(300)
+  buttonText        String?  @db.VarChar(100)
+  description       String?  @db.VarChar(100)
+  buttonREdirectUrl String?  @db.VarChar(100)
+  learningFocusIcon String?  @db.VarChar(1000)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model EducationPartnerSection {
+  id        String   @id @default(ulid())
+  title     String   @db.VarChar(300)
+  subTitle  String?  @db.VarChar(800)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model EducationPartner {
+  id                    String   @id @default(ulid())
+  educationPartnerImage String?  @db.VarChar(1000)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model Story {
+  id           String   @id @default(ulid())
+  designation  String?  @db.VarChar(500)
+  title        String?  @db.VarChar(300)
+  storyImage   String?  @db.VarChar(1000)
+  description1 String?  @db.VarChar(1200)
+  progress1    String?
+  description2 String?  @db.VarChar(1200)
+  progress2    String?
+  buttonText   String?  @db.VarChar(200)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

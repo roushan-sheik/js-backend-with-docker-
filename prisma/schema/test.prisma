@@ -1,0 +1,10 @@
+model Test {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  hours       String?
+  features    String[]
+  order       Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

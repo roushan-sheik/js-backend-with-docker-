@@ -1,0 +1,139 @@
+enum AcceptSuperVision {
+  CFS
+  SLPAS
+  EXTERNSHIPS
+}
+
+enum JobApplicationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+model CenterPartner {
+  id                      String  @id @default(uuid()) @db.Uuid
+  budget                  Int
+  duration                String  @db.VarChar(40)
+  video                   String? @db.Text
+  image                   String? @db.Text
+  companyFirstName        String  @map("company_first_name") @db.VarChar(300)
+  companyLastName         String  @map("company_last_name") @db.VarChar(300)
+  companyEmail            String  @unique @db.VarChar(100)
+  companyPhoneNumber      String  @unique @db.VarChar(30)
+  companyOrganizationName String? @unique @map("company_organization_name") @db.VarChar(100)
+  paymentMethod           String  @map("payment_method") @db.VarChar(40)
+  agreeTermsAndConditions Boolean @default(false) @map("agree_terms_and_conditions")
+
+  userId String @unique @map("user_id") @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  isDeleted Boolean  @default(false) @map("is_deleted")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  jobs Job[]
+
+  @@index([companyFirstName])
+  @@map("center_partners")
+}
+
+model Criteria {
+  id                          String             @id @default(uuid()) @db.Uuid
+  stateLicenses               String             @db.VarChar(100)
+  cccsRequired                Boolean            @map("cccs_required")
+  otherRequiredQualifications String?            @map("other_required_qualifications") @db.VarChar(300)
+  acceptSuperVision           AcceptSuperVision?
+  annualSalary                Int
+  jobType                     JobType
+  pto                         Int
+  setting                     String             @db.VarChar(100)
+  location                    String             @db.VarChar(100)
+  slpInsiderPick              Boolean            @map("slp_insider_pick")
+  employmentType              Employment
+  benefits                    Boolean
+  focusArea                   String             @map("focus_area") @db.VarChar(100)
+  trainingProgram             String?            @map("training_program") @db.VarChar(500)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  jobs Job[]
+
+  @@index([stateLicenses])
+  @@map("criterias")
+}
+
+model Job {
+  id                       String  @id @default(uuid()) @db.Uuid
+  jobDescription           String @map("job_description") @db.VarChar(1000)
+  setting                  String  @db.VarChar(100)
+  caseloadCap              String? @map("caseload_cap") @db.VarChar(200)
+  dedicatedSpace           String? @map("dedicated_space") @db.VarChar(200)
+  coreFunctions            String? @map("core_functions") @db.VarChar(500)
+  payRange                 String? @map("pay_range") @db.VarChar(200)
+  clientSchedulesAffectPay String? @map("client_schedules_affect_pay") @db.VarChar(500)
+  benefits                 String? @db.VarChar(500)
+  productivityRequirements String? @map("productivity_requirements") @db.VarChar(500)
+  schedule                 String? @db.VarChar(200)
+  additionalWorkHours      String? @map("additional_work_hours") @db.VarChar(200)
+  fullPayForAllHours       String? @map("full_pay_for_all_hours") @db.VarChar(200)
+  payCalculation           String? @map("pay_calculation") @db.VarChar(500)
+  stipends                 String? @db.VarChar(200)
+  reimbursements           String? @db.VarChar(200)
+  pto                      String? @db.VarChar(200)
+  holidays                 String? @db.VarChar(200)
+  parentalLeavePolicy      String? @map("parental_leave_policy") @db.VarChar(300)
+  nonCompeteClause         String? @map("non_compete_clause") @db.VarChar(500)
+  nonSolicitationClause    String? @map("non_solicitation_clause") @db.VarChar(500)
+  companyName              String  @map("company_name") @db.VarChar(200)
+  workLocation             String  @map("work_location") @db.VarChar(200)
+  companyWebsite           String? @map("company_website") @db.VarChar(200)
+  termsAgreed              Boolean @default(false) @map("terms_agreed")
+
+  isActive  Boolean @default(true) @map("is_active")
+  isDeleted Boolean @default(false) @map("is_deleted")
+
+  // Foreign Keys
+  createdBy  String @map("created_by") @db.Uuid
+  centerId   String @map("center_id") @db.Uuid
+  criteriaId String @map("criteria_id") @db.Uuid
+
+  // Relations
+  creator       User          @relation("JobCreator", fields: [createdBy], references: [id], onDelete: Cascade)
+  centerPartner CenterPartner @relation(fields: [centerId], references: [id], onDelete: Cascade)
+  criteria      Criteria      @relation(fields: [criteriaId], references: [id], onDelete: Cascade)
+
+  // Job applications
+  applications JobApplication[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([createdBy])
+  @@index([centerId])
+  @@index([criteriaId])
+  @@index([companyName])
+  @@index([isActive])
+  @@index([isDeleted])
+  @@map("jobs")
+}
+
+model JobApplication {
+  id          String               @id @default(uuid()) @db.Uuid
+  status      JobApplicationStatus
+  coverLetter String?              @db.Text
+  resume      String?           @db.Text
+  appliedAt   DateTime             @default(now()) @map("applied_at") @db.Timestamptz
+
+  userId String @map("user_id") @db.Uuid
+  jobId  String @map("job_id") @db.Uuid
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job  Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, jobId])
+  @@index([userId])
+  @@index([jobId])
+  @@index([status])
+  @@map("job_applications")
+}

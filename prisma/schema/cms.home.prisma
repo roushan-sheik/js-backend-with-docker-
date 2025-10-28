@@ -1,0 +1,217 @@
+model HeroBanner {
+  id              String   @id @default(ulid())
+  title           String   @db.VarChar(300)
+  subtitle        String?  @db.VarChar(500)
+  features        Json?
+  ctas            Json?
+  rating          Decimal  @db.Decimal(3, 1)
+  totalRatings    Int?     @default(0)
+  ratingSource    String?  @db.VarChar(100)
+  backgroundImage String?  @db.VarChar(1000)
+  backgroundAlt   String?  @db.VarChar(255)
+  seoTitle        String?  @db.VarChar(255)
+  seoDescription  String?  @db.VarChar(500)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Hero {
+  id              String   @id @default(ulid())
+  title           String   @db.VarChar(300)
+  features        Json?
+  rating          Decimal  @db.Decimal(3, 1)
+  backgroundImage String?  @db.VarChar(1000)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  socialLogo      String?  @db.VarChar(1000)
+  buttonText      String?  @db.VarChar(100)
+}
+
+/// ========== COUNT SCHEMAS ==========
+model Count {
+  id        String   @id @default(ulid())
+  title     String   @db.VarChar(300)
+  subtitle  String?  @db.VarChar(500)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// ==========  WHY ARE WE THE BEST SECTION SCHEMAS ==========
+model WearebestSection {
+  id        String   @id @default(ulid())
+  title     String   @db.VarChar(300)
+  subtitle  String?  @db.VarChar(500)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// ==========  WHY ARE WE THE BEST PROBLEMS SCHEMAS ==========
+model WearebestProblem {
+  id        String   @id @default(ulid())
+  title     String   @db.VarChar(300)
+  problem   String?  @db.VarChar(500)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// ==========  WHY ARE WE THE BEST SOLUTIONS SCHEMAS ==========
+model WearebestSolution {
+  id        String   @id @default(ulid())
+  title     String   @db.VarChar(300)
+  solution  String?  @db.VarChar(500)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// ==========  WHY CHOOSE US SECTION SCHEMAS ==========
+model WhyChooseUsSection {
+  id        String   @id @default(ulid())
+  title     String   @db.VarChar(300)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// ==========  WHY CHOOSE US WITH US SCHEMAS ==========
+model WhyChooseUsWithUs {
+  id          String   @id @default(ulid())
+  description String?  @db.VarChar(500)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+/// ==========  WHY CHOOSE US WITHOUT US SCHEMAS ==========
+model WhyChooseUsWithoutUs {
+  id          String   @id @default(ulid())
+  description String?  @db.VarChar(500)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model TestimonialSection {
+  id        String   @id @default(ulid())
+  title     String   @db.VarChar(300)
+  subtitle  String?  @db.VarChar(500)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Testimonials {
+  id           String   @id @default(ulid())
+  clientName   String
+  designation  String?
+  comment      String?
+  clientAvatar String?
+  rating       Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model DriveUs {
+  id        String   @id @default(ulid())
+  title     String
+  subtitle  String?
+  bgImg     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Mission {
+  id            String   @id @default(ulid())
+  title         String
+  description   String?
+  buttonText    String?
+  missionVideos Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model PeekSection {
+  id         String   @id @default(ulid())
+  title      String
+  buttonText String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Peek {
+  id          String   @id @default(ulid())
+  peekIcon    String?
+  title       String
+  description String
+  buttonText  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Settle {
+  id           String   @id @default(ulid())
+  peekIcon     String?
+  title        String
+  description  String
+  buttonText1  String?
+  buttonText2  String?
+  mainButton   String?
+  clintName    String?
+  clintMessage String?
+  settleImage  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model PbulicationSection {
+  id        String   @id @default(ulid())
+  title     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Publication {
+  id               String   @id @default(ulid())
+  publicationImage String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model WorkingStep {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  hours       String?
+  features    String[]
+  order       Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SponsorSection {
+  id            Int      @id @default(autoincrement())
+  title         String
+  sponsorImages String[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// Help Section
+
+model GetHelp {
+  id             String   @id @default(ulid())
+  icon1          String?
+  icon2          String?
+  buttonText1    String
+  buttonText2    String
+  mainButtonText String
+  title          String
+  description    String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model PostHelp {
+  id        String   @id @default(ulid())
+  firstName String   @db.VarChar(100)
+  lastName  String   @db.VarChar(100)
+  email     String   @db.VarChar(150)
+  message   String   @db.VarChar(300)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

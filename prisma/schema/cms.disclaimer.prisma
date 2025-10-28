@@ -1,0 +1,23 @@
+model Disclaimer {
+    id           String   @id @default(ulid())
+    sectionTitle String
+    description  String
+    createdAt    DateTime @default(now())
+    updatedAt    DateTime @updatedAt
+}
+
+model Terms {
+    id           String   @id @default(ulid())
+    sectionTitle String
+    description  String
+    createdAt    DateTime @default(now())
+    updatedAt    DateTime @updatedAt
+}
+
+model Privacy {
+    id           String   @id @default(ulid())
+    sectionTitle String
+    description  String
+    createdAt    DateTime @default(now())
+    updatedAt    DateTime @updatedAt
+}

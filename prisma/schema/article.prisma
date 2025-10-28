@@ -1,0 +1,56 @@
+enum ArticleStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+model Article {
+  id          String   @id @default(uuid()) @db.Uuid
+  title       String
+  content     String   @db.Text
+  excerpt     String?  @db.Text
+  thumbnail   String?
+  category    String
+  tags        String[] @default([])
+  status      ArticleStatus @default(PUBLISHED)
+  views       Int      @default(0)
+  likes       Int      @default(0)
+  isFeatured  Boolean  @default(false) @map("is_featured")
+  isDeleted   Boolean  @default(false) @map("is_deleted")
+  
+  authorId    String   @db.Uuid @map("author_id")
+  author      User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorName  String   @map("author_name")
+  
+  articleLikes ArticleLike[]
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([authorId])
+  @@index([category])
+  @@index([status])
+  @@index([createdAt])
+  @@index([views])
+  @@index([likes])
+  @@index([isDeleted])
+  @@map("articles")
+}
+
+ 
+model ArticleLike {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid @map("user_id")
+  articleId String   @db.Uuid @map("article_id")
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  article   Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([userId, articleId])
+  @@index([userId])
+  @@index([articleId])
+  @@map("article_likes")
+}
+
+ 

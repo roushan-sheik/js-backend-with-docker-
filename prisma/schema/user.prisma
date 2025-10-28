@@ -1,0 +1,213 @@
+enum RoleName {
+  USER
+  ADMIN
+  INTERNAL_GROUP_ADMIN
+  INTERNAL_COURSE_TAKER
+  RECRUITER
+  SUPER_ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  BLOCKED
+  DELETED
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum AddressType {
+  RESIDENTIAL
+  POSTAL
+}
+
+enum Employment {
+  W2
+  CONTRACT
+  INTERN
+  C2C
+}
+
+enum JobType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+}
+
+enum Location {
+  IN_PERSON
+  REMOTE
+  HYBRID
+}
+
+// ======================
+// Models
+// ======================
+
+model Role {
+  id          Int      @id @default(autoincrement())
+  roleName    RoleName @map("role_name")
+  description String?
+  permissions Json?    @db.JsonB
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  userRoles UserRole[]
+
+  @@index([roleName])
+  @@map("roles")
+}
+
+model UserRole {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  roleId     Int      @map("role_id")
+  assignedAt DateTime @default(now()) @map("assigned_at") @db.Timestamptz
+  assignedBy String?  @map("assigned_by") @db.Uuid
+
+  user     User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role     Role  @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  assigner User? @relation("AssignedBy", fields: [assignedBy], references: [id], onDelete: SetNull)
+
+  @@unique([userId, roleId])
+  @@index([userId])
+  @@index([roleId])
+  @@map("user_roles")
+}
+
+model User {
+  id                 String  @id @default(uuid()) @db.Uuid
+  userName           String  @unique @map("user_name") @db.VarChar(100)
+  email              String  @unique @db.VarChar(255)
+  password           String  @db.VarChar(255)
+  teamName           String? @db.VarChar(300)
+  needPasswordChange Boolean @default(true) @map("need_password_change")
+  refreshToken       String? @map("refresh_token") @db.Text
+
+  // Password Reset
+  resetToken        String?   @map("reset_token") @db.Text
+  resetTokenExpires DateTime? @map("reset_token_expires") @db.Timestamptz
+
+  // Email Verification
+  isVerified          Boolean   @default(false) @map("is_verified")
+  verificationToken   String?   @map("verification_token") @db.Text
+  verificationExpires DateTime? @map("verification_expires") @db.Timestamptz
+
+  // Status & Meta
+  status    UserStatus @default(ACTIVE)
+  isDeleted Boolean    @default(false) @map("is_deleted")
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime   @updatedAt @map("updated_at") @db.Timestamptz
+  lastLoginAt        DateTime?      @map("last_login_at") @db.Timestamptz
+
+  // Relations
+  resumeUploads   ResumeUpload[]
+  assignedRoles   UserRole[]       @relation("AssignedBy")
+  userRoles       UserRole[]
+  profile         Profile?
+  address         Address?
+  jobProfile      JobProfile?
+  Course          Course[]
+  Review          Review[]
+  createdJobs     Job[]            @relation("JobCreator")
+  jobApplications JobApplication[]
+  CenterPartner   CenterPartner?
+  articles        Article[]
+  articleLikes    ArticleLike[]
+
+  // Indexes
+  @@index([email])
+  @@index([userName])
+  @@index([status])
+  @@index([isDeleted])
+  @@index([isVerified])
+  @@map("users")
+}
+
+model Profile {
+  id               String   @id @default(uuid()) @db.Uuid
+  givenName        String   @map("given_name") @db.VarChar(60)
+  middleName       String?  @map("middle_name") @db.VarChar(50)
+  surname          String   @db.VarChar(50)
+  avatar           String?  @db.Text
+  dateOfBirth      DateTime @map("date_of_birth") @db.Timestamptz
+  placeOfBirth     String   @map("place_of_birth") @db.VarChar(100)
+  gender           Gender?
+  mobile           String   @db.VarChar(20)
+  otherPhone       String?  @map("other_phone") @db.VarChar(20)
+  careerGoals      Int      @default(0) @map("career_goals")
+  referFriend      String   @map("refer_friend") @db.VarChar(100)
+  certification    String?  @db.VarChar(200)
+  asaCertification String   @map("asa_certification") @db.VarChar(100)
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime @updatedAt @map("updated_at") @db.Timestamptz
+ 
+  userId String @unique @map("user_id") @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("profiles")
+}
+
+model Address {
+  id                       String      @id @default(uuid()) @db.Uuid
+  type                     AddressType
+  residentialAddress       String      @map("residential_address") @db.VarChar(250)
+  postalAddress            String      @map("postal_address") @db.VarChar(250)
+  sameAsResidentialAddress Boolean     @default(false) @map("same_as_residential_address")
+  city                     String      @db.VarChar(100)
+  state                    String      @db.VarChar(100)
+  zip                      String      @db.VarChar(20)
+  country                  String      @default("USA") @db.VarChar(100)
+  createdAt                DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt                DateTime    @updatedAt @map("updated_at") @db.Timestamptz
+
+  userId String @unique @map("user_id") @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([city, state])
+  @@map("addresses")
+}
+
+model JobProfile {
+  id                   String      @id @default(uuid()) @db.Uuid
+  expectedAnnualSalary Int         @map("expected_annual_salary")
+  jobTitle             String      @map("job_title") @db.VarChar(200)
+  setting              String      @db.VarChar(100)
+  employment           Employment?
+  jobType              JobType?    @map("job_type")
+  workSetting          String      @map("work_setting") @db.VarChar(200)
+  location             Location?
+  benefits             Boolean     @default(false)
+  ptoDays              Int         @default(0) @map("pto_days")
+  insiderPick          Boolean     @default(false) @map("insider_pick")
+  createdAt            DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt            DateTime    @updatedAt @map("updated_at") @db.Timestamptz
+
+  userId String @unique @map("user_id") @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([location])
+  @@index([employment])
+  @@map("job_profiles")
+}
+
+model ResumeUpload {
+  id         String   @id @default(uuid()) @db.Uuid
+  fileName   String   @map("file_name") @db.VarChar(255)
+  fileUrl    String   @map("file_url") @db.Text
+  fileSize   Int      @map("file_size")
+  uploadedAt DateTime @default(now()) @map("uploaded_at") @db.Timestamptz
+
+  userId String @map("user_id") @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("resume_uploads")
+}

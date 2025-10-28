@@ -1,0 +1,24 @@
+model DummyReview {
+  id          String   @id @default(uuid()) @db.Uuid
+  message     String   @db.Text
+  rating      Int      // 1-5
+  userName    String   @map("user_name")
+  userAvatar  String?  @map("user_avatar")
+  designation String?  // e.g., "Software Engineer", "Student"
+  
+  courseId    String?  @db.Uuid @map("course_id")
+  course      Course?  @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  
+  isActive    Boolean  @default(true) @map("is_active")
+  isDeleted   Boolean  @default(false) @map("is_deleted")
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([courseId])
+  @@index([isActive])
+  @@index([isDeleted])
+  @@map("dummy_reviews")
+}
+
+ 

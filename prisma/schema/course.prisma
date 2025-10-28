@@ -1,0 +1,61 @@
+model Course {
+  id                 String   @id @default(uuid()) @db.Uuid
+  title              String   @db.VarChar(200)
+  slug               String   @unique
+  image              Json
+  video              Json
+  description        String   @db.Text
+  whoShouldAttend    String?  @db.Text
+  presenterName      String?  @db.VarChar(100)
+  presenterTitle     String?  @db.VarChar(100)
+  presenterBio       String?  @db.Text
+  learningObjectives String[]
+  reviews            Json?
+  duration           String?  @db.VarChar(50)
+  credit             String?  @db.VarChar(50)
+  character          String?  @db.VarChar(50)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  userId String @map("user_id") @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  categoryId String?         @map("category_id") @db.Uuid
+  category   CourseCategory? @relation(fields: [categoryId], references: [id])
+
+  Review        Review[]
+  ExamQuestions ExamQuestion[]
+  Survey        Survey?
+  dummyReviews DummyReview[]
+
+  @@map("courses")
+}
+
+model CourseCategory {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @db.VarChar(100)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  courses Course[]
+
+  @@map("course_categories")
+}
+
+model Review {
+  id     String @id @default(uuid()) @db.Uuid
+  review String @db.Text
+  rating Int
+
+  courseId String @map("course_id") @db.Uuid
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  reviewerId String @map("user_id") @db.Uuid
+  reviewer   User   @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([courseId, reviewerId])
+  @@map("reviews")
+}

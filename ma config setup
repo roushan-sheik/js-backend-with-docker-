@@ -1,0 +1,70 @@
+[33m26ccf78[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mjoha[m[33m, [m[1;31morigin/joha[m[33m)[m [fix]: role validator pkg problem
+[33mfe92f38[m Merge branch 'dev' of https://github.com/Webgenius0/ricesh_mern_express into joha
+[33mf255556[m[33m ([m[1;31morigin/dev[m[33m)[m Merge pull request #31 from Webgenius0/roushan-feat-auth
+[33m52a3d12[m[33m ([m[1;31morigin/roushan-feat-auth[m[33m)[m [fix]: role apis
+[33m2083a36[m ssS
+[33m426ae2e[m ddd
+[33m34380c2[m Merge pull request #29 from Webgenius0/roushan
+[33mbef36a3[m[33m ([m[1;31morigin/roushan[m[33m)[m [refactor]: add complete auth
+[33m5a2c474[m [fix]: update profile
+[33m3859ce5[m Merge pull request #27 from Webgenius0/roushan
+[33m4638113[m [fix]: cms home SponsorSection curly bress
+[33mdb81662[m Merge pull request #25 from Webgenius0/main
+[33m6f93b0a[m Merge pull request #24 from Webgenius0/roushan
+[33mff38a78[m Merge branch 'main' into roushan
+[33m7268763[m [refactor]: get current user
+[33m3d0bf4f[m [feat]: add authentication
+[33m6aa7260[m Merge pull request #23 from Webgenius0/dev
+[33md5d9a48[m Merge pull request #22 from Webgenius0/joha
+[33m2cedf63[m home page cms completed, education page hero section cms completed
+[33mc4e7a72[m Merge pull request #21 from Webgenius0/dev
+[33mc6a6180[m Merge pull request #20 from Webgenius0/main
+[33m5f91a34[m Merge pull request #19 from Webgenius0/roushan
+[33m4aa7b18[m [refactor]: update  readme file
+[33m0fceefe[m [feat]: add readme file
+[33ma13b2ff[m [refactor]: env file
+[33mf2417a2[m [refactor]: add jwt token secret
+[33m943401c[m Merge pull request #18 from Webgenius0/main
+[33m8839e1f[m Merge branch 'main' of https://github.com/Webgenius0/ricesh_mern_express
+[33mc81c8ca[m change some code
+[33m6338d0d[m Merge pull request #17 from Webgenius0/dev
+[33m4a954d0[m Merge pull request #16 from Webgenius0/roushan
+[33madac8c1[m [refactor]: update project setup
+[33ma1b9285[m [chore]: add prettier eslint
+[33m114eba7[m [chor]: add git ignore
+[33m421f0e4[m [fix]: dot env
+[33ma1c8b37[m Merge pull request #15 from Webgenius0/dev
+[33m1b922d0[m Merge pull request #14 from Webgenius0/roushan
+[33m3d0c3b9[m [refactor]:  app  iserver file
+[33m556f2d6[m [refactor]: dot env config
+[33m665aae0[m Merge pull request #13 from Webgenius0/dev
+[33m0caec1b[m Merge pull request #12 from Webgenius0/roushan
+[33m03aac98[m [config]: add prisma config setup
+[33m67c0bf9[m Merge branch 'dev' of github.com:Webgenius0/ricesh_mern_express into roushan
+[33m6b4499b[m [feat]: add erd
+[33m8bfa0bb[m Merge pull request #11 from Webgenius0/dev
+[33m0898707[m Merge pull request #10 from Webgenius0/joha
+[33mf74a00d[m ll
+[33m606ef76[m Merge pull request #9 from Webgenius0/dev
+[33m8e82cdc[m Merge branch 'main' into dev
+[33m910eb21[m Merge pull request #8 from Webgenius0/joha
+[33ma522b27[m working step section create update and delete api implement
+[33me04c887[m ss
+[33m560c6d8[m s
+[33m5ce75da[m Merge pull request #7 from Webgenius0/joha
+[33m6f9570d[m home page settle section complete
+[33meecd8c0[m Merge pull request #6 from Webgenius0/dev
+[33m2d710b2[m Merge pull request #5 from Webgenius0/joha
+[33mbb8307c[m home page settle section complete
+[33m05c2a23[m Merge pull request #4 from Webgenius0/joha
+[33m0fc4d02[m ss
+[33m57b4963[m Merge pull request #3 from Webgenius0/joha
+[33mbc7a7c4[m multiple api completed
+[33m028bd96[m Merge pull request #2 from Webgenius0/joha
+[33m563f969[m bug fixing
+[33md79520a[m [feat]: add user and user profile schema
+[33m0346a4e[m project setup
+[33mf9f566f[m dot env modified
+[33mc83bd16[m Merge pull request #1 from Webgenius0/sholayman
+[33m9426be3[m[33m ([m[1;31morigin/sholayman[m[33m)[m heme hero banner created and controller created
+[33m6e418d1[m[33m ([m[1;32mmain[m[33m)[m initialize

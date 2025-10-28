@@ -1,0 +1,23 @@
+model ExamQuestion {
+  id         String   @id @default(uuid()) @db.Uuid
+  question   String   @db.Text
+  options    Json // ["A. Relationships", "B. Data", "C. Research", "D. All of the above"]
+  correctAns String   @db.VarChar(200)
+  courseId   String   @map("course_id") @db.Uuid
+  course     Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@map("exam_questions")
+}
+
+model Survey {
+  id                String   @id @default(uuid()) @db.Uuid
+  courseId          String   @unique @map("course_id") @db.Uuid
+  course            Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  recommendRate     Int // (1–5 rating)
+  presenterFeedback String?  @db.Text // Optional field
+  courseFeedback    String?  @db.Text // Optional field
+  createdAt         DateTime @default(now())
+
+  @@map("survey")
+}

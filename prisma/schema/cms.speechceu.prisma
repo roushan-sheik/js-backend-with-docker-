@@ -1,0 +1,93 @@
+model SpeechceuHero {
+  id              String   @id @default(ulid())
+  sectionTitle    String   @db.VarChar(300)
+  title           String   @db.VarChar(300)
+  description     String   @db.VarChar(1000)
+  buttonText      String?  @db.VarChar(100)
+  speecheceuImage String?  @db.VarChar(1000)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  services Service[]
+}
+
+model Service {
+  id                 String         @id @default(ulid())
+  title              String         @db.VarChar(200)
+  serviceDescription String         @db.VarChar(1000)
+  heroId             String?
+  hero               SpeechceuHero? @relation(fields: [heroId], references: [id])
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+}
+
+model WhatWeDoSection {
+  id          String   @id @default(ulid())
+  title       String   @db.VarChar(200)
+  description String   @db.VarChar(1000)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model WhatWeDo {
+  id            String   @id @default(ulid())
+  title         String   @db.VarChar(200)
+  description   String   @db.VarChar(1000)
+  whatWeDoImage String
+  buttonText    String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Stories {
+  id          String   @id @default(ulid())
+  title       String   @db.VarChar(200)
+  description String   @db.VarChar(1000)
+  storyImages Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Press {
+  id          String   @id @default(ulid())
+  title       String   @db.VarChar(200)
+  description String   @db.VarChar(1000)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model IndustryEvent {
+  id                 String   @id @default(ulid())
+  title              String   @db.VarChar(200)
+  description        String   @db.VarChar(1000)
+  features           Json
+  industryEventImage String
+  buttonText         String
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model Magnolia {
+  id          String   @id @default(ulid())
+  title       String   @db.VarChar(200)
+  description String   @db.VarChar(1000)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model About {
+  id          String   @id @default(ulid())
+  title       String   @db.VarChar(200)
+  description String   @db.VarChar(1000)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CourseShop {
+  id          String   @id @default(ulid())
+  title       String   @db.VarChar(200)
+  description String   @db.VarChar(1000)
+  buttonText  String   @db.VarChar(200)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

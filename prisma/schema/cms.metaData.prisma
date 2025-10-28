@@ -1,0 +1,10 @@
+model MetaData {
+  id          String   @id @default(ulid())
+  pageName    String   @unique @db.VarChar(300)
+  title       String?  @db.VarChar(300)
+  description String?  @db.VarChar(500)
+  keywords    Json?    
+  robots      String?  @default("index, follow") @db.VarChar(100)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
